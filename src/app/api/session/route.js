@@ -1,4 +1,4 @@
-import { signIn, signOut } from "../../../features/auth/session";
+import { signIn, signInLive, signOut } from "../../../features/auth/session";
 
 export async function POST(request) {
   if (
@@ -7,7 +7,10 @@ export async function POST(request) {
   )
     return new Response(null, { status: 403 });
   const body = await request.json().catch(() => null);
-  return new Response(null, { status: (await signIn(body?.id)) ? 204 : 403 });
+  const success = body?.id
+    ? await signIn(body.id)
+    : await signInLive(body?.email, body?.password);
+  return new Response(null, { status: success ? 204 : 403 });
 }
 
 export async function DELETE(request) {

@@ -8,6 +8,7 @@ export async function GET(request) {
   const location = new URL(request.url).searchParams.get("location");
   if (!canReadOrders(staff, location))
     return new Response(null, { status: 403 });
+  if (staff.live) return new Response(null, { status: 503 });
   return Response.json(await fetchDemoOrders(location), {
     headers: { "Cache-Control": "private, no-store" },
   });

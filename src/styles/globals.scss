@@ -268,3 +268,12 @@ dialog h2 {
     min-height: auto;
   }
 }
+
+input {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.8rem;
+}

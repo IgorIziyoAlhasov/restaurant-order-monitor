@@ -19,6 +19,11 @@ export const demoStaff = [
 ];
 
 export function canReadOrders(staff, location) {
+  if (staff?.live)
+    return staff.memberships.some(
+      (item) =>
+        item.id === location && ["manager", "kitchen"].includes(item.role),
+    );
   return Boolean(
     staff &&
     ["manager", "kitchen"].includes(staff.role) &&

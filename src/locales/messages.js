@@ -1,5 +1,11 @@
 export const messages = {
   en: {
+    staffWorkspace: "Staff workspace",
+    staffLogin: "Sign in using your assigned staff account.",
+    email: "Email",
+    password: "Password",
+    noLiveOrders: "Live orders not connected yet.",
+
     signIn: "Sign in",
     signOut: "Sign out",
     manager: "Manager",
@@ -34,6 +40,12 @@ export const messages = {
     skip: "Skip to content",
   },
   he: {
+    staffWorkspace: "סביבת צוות",
+    staffLogin: "היכנס עם חשבון הצוות שלך.",
+    email: "דוא״ל",
+    password: "סיסמה",
+    noLiveOrders: "הזמנות חיות עדיין אינן מחוברות.",
+
     signIn: "כניסה",
     signOut: "יציאה",
     manager: "מנהל",
@@ -68,6 +80,12 @@ export const messages = {
     skip: "דלג לתוכן",
   },
   ru: {
+    staffWorkspace: "Рабочее место сотрудника",
+    staffLogin: "Войдите с назначенной учётной записью.",
+    email: "Электронная почта",
+    password: "Пароль",
+    noLiveOrders: "Реальные заказы пока не подключены.",
+
     signIn: "Войти",
     signOut: "Выйти",
     manager: "Менеджер",

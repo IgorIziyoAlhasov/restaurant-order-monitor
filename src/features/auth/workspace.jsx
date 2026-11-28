@@ -8,6 +8,12 @@ import { locations } from "./policy";
 export function Workspace({ staff }) {
   const { copy } = usePreferences();
   const [location, setLocation] = useState(staff.locations[0]);
+  const availableLocations = staff.live
+    ? staff.memberships
+    : locations.filter((item) => staff.locations.includes(item.id));
+  const role = staff.live
+    ? availableLocations.find((item) => item.id === location)?.role
+    : staff.role;
   const [error, setError] = useState(false);
   async function logout() {
     try {
@@ -30,13 +36,13 @@ export function Workspace({ staff }) {
           </span>
           <div>
             <strong>{copy.title}</strong>
-            <span>{copy.demo}</span>
+            <span>{staff.live ? copy.staffWorkspace : copy.demo}</span>
           </div>
         </div>
         <PreferencesControls />
         <div>
           <span>
-            {staff.name} · {copy[staff.role]}
+            {staff.name} · {copy[role]}
           </span>{" "}
           <button onClick={logout}>{copy.signOut}</button>
           {error && <p role="alert">{copy.authError}</p>}
@@ -50,18 +56,18 @@ export function Workspace({ staff }) {
               value={location}
               onChange={(event) => setLocation(event.target.value)}
             >
-              {locations
-                .filter((item) => staff.locations.includes(item.id))
-                .map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.name}
-                  </option>
-                ))}
+              {availableLocations.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
             </select>
           </label>
-          <span className="demo-tag">{copy.updated}</span>
+          <span className="demo-tag">
+            {staff.live ? copy.noLiveOrders : copy.updated}
+          </span>
         </div>
-        <OrdersBoard key={location} location={location} />
+        {!staff.live && <OrdersBoard key={location} location={location} />}
       </main>
     </>
   );
